@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factor-backtester"
+version = "0.1.0"
+description = "Systematic factor research and backtesting engine with point-in-time discipline and statistical significance testing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "statsmodels>=0.14",
+    "pyarrow>=12.0",
+    "yfinance>=0.2.40",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2.0"]
+dev = ["pytest>=7.4", "jupyter", "ipykernel"]
+
+[project.scripts]
+factor-backtest = "cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# "src" makes the research packages importable without an editable install;
+# "." makes the optional api/ package importable for its smoke tests.
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]
